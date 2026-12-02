@@ -1,0 +1,568 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sri Gowri Amman Temple - Donation Tracker</title>
+
+<style>
+:root {
+  --bg:#fff8ed;
+  --card:#fff;
+  --ink:#352315;
+  --muted:#806d5b;
+  --accent:#a94b16;
+  --line:#f0dfc9;
+  --green:#18794e;
+  --red:#b54708;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:Arial,sans-serif;
+}
+
+header {
+  background:linear-gradient(120deg,#7b2d12,#b75a1c);
+  color:white;
+  padding:28px 18px;
+  text-align:center;
+}
+
+header h1 {
+  margin:0 0 8px;
+  font-size:clamp(23px,4vw,34px);
+}
+
+header p {
+  margin:5px auto;
+  max-width:760px;
+  line-height:1.65;
+}
+
+main {
+  max-width:1100px;
+  margin:22px auto;
+  padding:0 15px 40px;
+}
+
+.notice {
+  background:#fff0d9;
+  border:1px solid #f2d2a6;
+  border-radius:12px;
+  padding:15px 17px;
+  line-height:1.7;
+  margin-bottom:18px;
+}
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+  margin-bottom:18px;
+}
+
+.stat,.panel {
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:16px;
+  box-shadow:0 3px 12px #6d3c1010;
+}
+
+.stat span {
+  display:block;
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:7px;
+}
+
+.stat strong { font-size:25px; }
+
+.toolbar {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  align-items:center;
+  margin-bottom:13px;
+}
+
+input,select,button {
+  font:inherit;
+  border-radius:9px;
+  border:1px solid var(--line);
+  padding:10px 12px;
+}
+
+#search {
+  flex:1;
+  min-width:180px;
+  background:white;
+}
+
+button {
+  cursor:pointer;
+  font-weight:600;
+}
+
+.primary {
+  background:var(--accent);
+  color:white;
+  border-color:var(--accent);
+}
+
+.secondary {
+  background:white;
+  color:var(--ink);
+}
+
+table {
+  width:100%;
+  border-collapse:collapse;
+  background:white;
+}
+
+th,td {
+  padding:12px 10px;
+  border-bottom:1px solid var(--line);
+  text-align:left;
+}
+
+th {
+  font-size:13px;
+  color:var(--muted);
+  background:#fffaf4;
+}
+
+td { font-size:14px; }
+
+tbody tr:last-child td { border-bottom:0; }
+
+.name { font-weight:600; }
+
+.status {
+  display:inline-block;
+  padding:5px 9px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:700;
+}
+
+.paid {
+  background:#e5f5ec;
+  color:var(--green);
+}
+
+.pending {
+  background:#fff0df;
+  color:var(--red);
+}
+
+.amount {
+  width:110px;
+  padding:8px;
+}
+
+.date {
+  width:145px;
+  padding:8px;
+}
+
+.action {
+  padding:8px 11px;
+  font-size:13px;
+}
+
+.footer {
+  color:var(--muted);
+  font-size:13px;
+  margin:14px 2px;
+  line-height:1.6;
+}
+
+.empty {
+  text-align:center;
+  padding:25px;
+  color:var(--muted);
+}
+
+@media(max-width:700px) {
+  .stats {
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .panel {
+    padding:8px;
+    overflow-x:auto;
+  }
+
+  table { min-width:690px; }
+
+  .stat strong { font-size:21px; }
+}
+
+@media print {
+  body { background:white; }
+
+  header {
+    background:#7b2d12!important;
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
+
+  .toolbar,.action,.footer {
+    display:none!important;
+  }
+
+  main { max-width:none; }
+
+  .panel,.stat { box-shadow:none; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Sri Gowri Amman Temple</h1>
+  <p><b>Maha Kumbabishekam Donation Tracker</b></p>
+  <p>With the Blessings of Sri Gowri Amman</p>
+</header>
+
+<main>
+
+  <section class="notice">
+    We kindly request everyone to contribute a minimum donation of
+    <b>₹150</b> to help make the Maha Kumbabishekam celebration a grand success.
+
+    Please make your donation by <b>05-12-2026</b>.
+
+    Those who wish may contribute more than the minimum amount.
+    Your support and contribution are greatly appreciated.
+  </section>
+
+  <section class="stats">
+
+    <div class="stat">
+      <span>Total Members</span>
+      <strong id="totalMembers">31</strong>
+    </div>
+
+    <div class="stat">
+      <span>Paid Members</span>
+      <strong id="paidCount">0</strong>
+    </div>
+
+    <div class="stat">
+      <span>Pending Members</span>
+      <strong id="pendingCount">31</strong>
+    </div>
+
+    <div class="stat">
+      <span>Total Amount Collected</span>
+      <strong id="collected">₹0</strong>
+    </div>
+
+  </section>
+
+  <div class="toolbar">
+
+    <input
+      id="search"
+      type="search"
+      placeholder="Search member name..."
+    >
+
+    <select id="filter" aria-label="Payment filter">
+      <option value="all">All Members</option>
+      <option value="paid">Paid Members</option>
+      <option value="pending">Pending Members</option>
+    </select>
+
+    <button class="secondary" id="exportBtn">
+      Download CSV
+    </button>
+
+    <button class="secondary" onclick="window.print()">
+      Print Report
+    </button>
+
+  </div>
+
+  <section class="panel">
+
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Member Name</th>
+          <th>Amount (₹)</th>
+          <th>Payment Date</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody id="membersBody"></tbody>
+    </table>
+
+  </section>
+
+  <section
+    class="stat"
+    style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:12px"
+  >
+    <span style="margin:0">Total Collection</span>
+    <strong id="collectedBottom">₹0</strong>
+  </section>
+
+  <p class="footer">
+    Note: Payment records are saved only in this browser on this device.
+    They are not automatically shared with other devices.
+    Please download the CSV backup regularly to keep your records safe.
+  </p>
+
+</main>
+
+<script>
+
+const names = [
+"D Manivannan",
+"R. Suriya",
+"P. Gopi",
+"K Thulasiraman",
+"B. J. Vishwa",
+"P. Chandan",
+"P. Babu",
+"J. Prabhu",
+"S. Dhamodaran",
+"K. Mohan",
+"R Dharmodaran",
+"G. S. Deepak",
+"P. Ganesh",
+"S. Saravanan",
+"R. Gopi",
+"K. Vignesh",
+"M. Surender",
+"M. Balaji",
+"J. Balaraj",
+"S Naveenkumar",
+"K. Elango",
+"R. Yuvaraja",
+"S Premkumar",
+"G. Gokul",
+"N. Suresh",
+"K. Murali",
+"Dinesh T",
+"Dinesh N",
+"Sanjay A",
+"Sanjay Balaji K",
+"M Kumaraguru"
+];
+
+const KEY = "gowriAmmanDonationTrackerV1";
+
+let records;
+
+try {
+  records = JSON.parse(localStorage.getItem(KEY)) || {};
+} catch(e) {
+  records = {};
+}
+
+names.forEach(n => {
+  if (!records[n]) {
+    records[n] = {
+      paid:false,
+      amount:150,
+      date:""
+    };
+  }
+});
+
+function save() {
+  localStorage.setItem(KEY,JSON.stringify(records));
+}
+
+function rupees(n) {
+  return "₹" + Number(n || 0).toLocaleString("en-IN");
+}
+
+function render() {
+
+  const body = document.getElementById("membersBody");
+
+  const q = document.getElementById("search").value.toLowerCase();
+
+  const f = document.getElementById("filter").value;
+
+  body.innerHTML = "";
+
+  let paid = 0;
+  let collected = 0;
+
+  names.forEach(n => {
+
+    const r = records[n];
+
+    if (r.paid) {
+      paid++;
+      collected += Number(r.amount) || 0;
+    }
+
+    if (
+      !n.toLowerCase().includes(q) ||
+      (f === "paid" && !r.paid) ||
+      (f === "pending" && r.paid)
+    ) {
+      return;
+    }
+
+    const tr = document.createElement("tr");
+
+    tr.innerHTML = `
+      <td>${names.indexOf(n)+1}</td>
+
+      <td class="name"></td>
+
+      <td>
+        <input
+          class="amount"
+          type="number"
+          min="0"
+          step="1"
+          value="${Number(r.amount)||0}"
+          aria-label="Amount for ${n}"
+        >
+      </td>
+
+      <td>
+        <input
+          class="date"
+          type="date"
+          value="${r.date||""}"
+          aria-label="Payment date for ${n}"
+        >
+      </td>
+
+      <td>
+        <span class="status ${r.paid?"paid":"pending"}">
+          ${r.paid?"Paid":"Pending"}
+        </span>
+      </td>
+
+      <td>
+        <button class="action ${r.paid?"secondary":"primary"}">
+          ${r.paid?"Mark as Pending":"Mark as Paid"}
+        </button>
+      </td>
+    `;
+
+    tr.children[1].textContent = n;
+
+    const amount = tr.querySelector(".amount");
+    const date = tr.querySelector(".date");
+    const btn = tr.querySelector("button");
+
+    amount.addEventListener("change",() => {
+      records[n].amount = Math.max(0,Number(amount.value)||0);
+      save();
+      render();
+    });
+
+    date.addEventListener("change",() => {
+      records[n].date = date.value;
+      save();
+    });
+
+    btn.addEventListener("click",() => {
+
+      records[n].paid = !records[n].paid;
+
+      if (records[n].paid && !records[n].date) {
+        records[n].date = new Date().toISOString().slice(0,10);
+      }
+
+      save();
+      render();
+
+    });
+
+    body.appendChild(tr);
+
+  });
+
+  document.getElementById("totalMembers").textContent = names.length;
+
+  document.getElementById("paidCount").textContent = paid;
+
+  document.getElementById("pendingCount").textContent = names.length-paid;
+
+  document.getElementById("collected").textContent = rupees(collected);
+
+  document.getElementById("collectedBottom").textContent = rupees(collected);
+
+  if (!body.children.length) {
+    body.innerHTML = `
+      <tr>
+        <td colspan="6" class="empty">
+          No records found
+        </td>
+      </tr>
+    `;
+  }
+}
+
+document.getElementById("search").addEventListener("input",render);
+
+document.getElementById("filter").addEventListener("change",render);
+
+document.getElementById("exportBtn").addEventListener("click",() => {
+
+  const rows = [
+    ["Member Name","Amount","Payment Date","Status"],
+
+    ...names.map(n => [
+      n,
+      records[n].amount,
+      records[n].date,
+      records[n].paid ? "Paid" : "Pending"
+    ])
+  ];
+
+  const csv = rows.map(row =>
+    row.map(v =>
+      '"' + String(v ?? "").replace(/"/g,'""') + '"'
+    ).join(",")
+  ).join("\r\n");
+
+  const blob = new Blob(
+    ["\ufeff"+csv],
+    {type:"text/csv;charset=utf-8;"}
+  );
+
+  const url = URL.createObjectURL(blob);
+
+  const a = document.createElement("a");
+
+  a.href = url;
+  a.download = "Gowri_Amman_Donation_Tracker.csv";
+
+  a.click();
+
+  URL.revokeObjectURL(url);
+
+});
+
+save();
+render();
+
+</script>
+
+</body>
+</html>
